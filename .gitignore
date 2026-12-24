@@ -1,0 +1,33 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+vectorstore/
+data/
+
+.env
+.venv/
+__pycache__/
+chroma_db/
+*.pyc
+.env
+.venv/
+__pycache__/
+*.pyc
+chroma_db/
+*.wav
+*.mp3
+.pytest_cache/

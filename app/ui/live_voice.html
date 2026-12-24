@@ -1,0 +1,1644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>St. John's School | AI Receptionist</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #315efb;
+            --primary-dark: #244bd6;
+            --background: #f6f8fd;
+            --surface: #ffffff;
+            --text: #172033;
+            --muted: #8290a5;
+            --border: #e9edf5;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        button, input { font-family: inherit; }
+
+        .app, .main {
+            width: 100%;
+            height: 100vh;
+        }
+
+        .main {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+
+        .topbar {
+            height: 76px;
+            flex-shrink: 0;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 15px rgba(25, 40, 80, .035);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 38px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .school-brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(145deg, #477bff, #234bd6);
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 22px;
+            flex-shrink: 0;
+            box-shadow: 0 7px 20px rgba(49, 94, 251, .23);
+        }
+
+        .topbar-title {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .topbar-subtitle {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-action {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            color: #475569;
+            border-radius: 11px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .header-action:hover {
+            color: var(--primary);
+            background: #eff6ff;
+            border-color: #bfdbfe;
+        }
+
+        .online-indicator {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #15803d;
+            background: #f0fdf4;
+            border: 1px solid #dcfce7;
+            border-radius: 30px;
+            padding: 9px 15px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .4px;
+            white-space: nowrap;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px #dcfce7;
+            animation: onlinePulse 1.8s infinite;
+        }
+
+        @keyframes onlinePulse {
+            50% { box-shadow: 0 0 0 7px #dcfce730; }
+        }
+
+        /* CHAT AREA */
+
+        .chat-area {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 35px 20px 25px;
+            scroll-behavior: smooth;
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, .055), transparent 35%),
+                radial-gradient(ellipse at 95% 95%, rgba(99, 102, 241, .045), transparent 35%),
+                #f6f8fd;
+        }
+
+        .chat-content {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            text-align: center;
+            padding: 42px 10px 30px;
+            animation: premiumEntrance .65s ease both;
+        }
+
+        .welcome-avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 27px;
+            margin: auto auto 18px;
+            background: linear-gradient(145deg, #5685ff, #244bd6);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 34px;
+            box-shadow: 0 15px 35px rgba(49, 94, 251, .24);
+            transition: .3s ease;
+        }
+
+        .welcome-avatar:hover {
+            transform: translateY(-5px) rotate(-3deg);
+        }
+
+        .welcome h2 {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #172033;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            font-size: 14px;
+            max-width: 450px;
+            margin: 8px auto 0;
+            line-height: 1.9;
+        }
+
+        .suggestions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 11px;
+            margin-top: 29px;
+        }
+
+        .suggestion {
+            background: rgba(255,255,255,.92);
+            border: 1px solid #e6ebf4;
+            padding: 12px 17px;
+            border-radius: 14px;
+            color: #53647d;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(30,45,80,.035);
+            transition: all .25s ease;
+        }
+
+        .suggestion:hover {
+            transform: translateY(-4px);
+            background: white;
+            border-color: #8ba7ff;
+            color: var(--primary);
+        }
+
+        /* MESSAGES */
+
+        .message-row {
+            display: flex;
+            gap: 13px;
+            margin: 26px 0;
+            animation: premiumMessage .3s ease both;
+        }
+
+        .message-row.user { flex-direction: row-reverse; }
+
+        .message-avatar {
+            width: 39px;
+            height: 39px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+        }
+
+        .ai-avatar {
+            background: linear-gradient(145deg, #eaf0ff, #dce7ff);
+            color: #315efb;
+        }
+
+        .user-avatar {
+            background: linear-gradient(145deg, #dce9ff, #c8dcff);
+            color: #244bd6;
+        }
+
+        .message-body { max-width: min(78%, 620px); }
+
+        .message-name {
+            font-size: 10px;
+            font-weight: 800;
+            color: #8793a5;
+            letter-spacing: .8px;
+            margin: 0 0 8px 4px;
+        }
+
+        .user .message-name {
+            text-align: right;
+            margin-right: 4px;
+        }
+
+        .bubble {
+            padding: 15px 19px;
+            font-size: 14px;
+            line-height: 1.85;
+            letter-spacing: .05px;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .ai-bubble {
+            background: white;
+            border: 1px solid #e8edf5;
+            color: #344258;
+            border-radius: 5px 19px 19px 19px;
+            box-shadow: 0 5px 18px rgba(30,45,80,.045);
+        }
+
+        .user-bubble {
+            background: linear-gradient(135deg, #4777ff, #3154df);
+            color: white;
+            border-radius: 19px 5px 19px 19px;
+            box-shadow: 0 7px 18px rgba(49,94,251,.18);
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: #a0aaba;
+            margin: 7px 5px 0;
+        }
+
+        .user .message-time { text-align: right; }
+
+        /* MESSAGE ACTIONS */
+
+        .message-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 7px;
+        }
+
+        .copy-response {
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 11px;
+            padding: 4px 7px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .copy-response:hover {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        /* TYPING */
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 4px;
+        }
+
+        .typing-indicator span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #6485e8;
+            animation: typing 1s infinite;
+        }
+
+        .typing-indicator span:nth-child(2) { animation-delay: .15s; }
+        .typing-indicator span:nth-child(3) { animation-delay: .3s; }
+
+        @keyframes typing {
+            0%,60%,100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+
+        /* COMPOSER */
+
+        .composer-section {
+            flex-shrink: 0;
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 19px 25px 15px;
+            box-shadow: 0 -5px 22px rgba(30,45,80,.025);
+        }
+
+        .composer-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .voice-status {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 10px;
+            min-height: 16px;
+        }
+
+        .voice-status.listening { color: #16a34a; }
+        .voice-status.speaking { color: #2563eb; }
+
+        .composer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            border: 1px solid #e4eaf4;
+            border-radius: 19px;
+            padding: 9px 10px 9px 19px;
+            box-shadow: 0 5px 20px rgba(30,45,80,.045);
+            transition: all .25s ease;
+        }
+
+        .composer:focus-within {
+            border-color: #83a1ff;
+            box-shadow: 0 0 0 4px rgba(49,94,251,.08);
+        }
+
+        #chatInput {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 10px 0;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        #chatInput::placeholder { color: #a0aaba; }
+
+        .icon-button {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border: none;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            transition: all .2s ease;
+            cursor: pointer;
+        }
+
+        .mic-button {
+            color: #475569;
+            background: #e8edf5;
+        }
+
+        .mic-button:hover {
+            background: #dce6f6;
+            color: var(--primary);
+        }
+
+        .mic-button.active {
+            background: #fee2e2;
+            color: #dc2626;
+            animation: micPulse 1.5s infinite;
+        }
+
+        @keyframes micPulse {
+            50% { box-shadow: 0 0 0 7px #fee2e250; }
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, #4777ff, #3154df);
+            color: white;
+            box-shadow: 0 4px 12px rgba(49,94,251,.17);
+        }
+
+        .send-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .stop-button {
+            background: #fee2e2;
+            color: #dc2626;
+            display: none;
+        }
+
+        .stop-button:hover {
+            background: #fecaca;
+            color: #b91c1c;
+        }
+
+        .send-button:disabled,
+        .mic-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .composer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 10px;
+            color: #98a3b3;
+        }
+
+        .speak-toggle {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .speak-toggle input { accent-color: var(--primary); }
+
+        @keyframes premiumEntrance {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes premiumMessage {
+            from { opacity: 0; transform: translateY(9px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+            .topbar {
+                height: 65px;
+                padding: 0 14px;
+            }
+
+            .brand-icon {
+                width: 39px;
+                height: 39px;
+                font-size: 19px;
+                border-radius: 12px;
+            }
+
+            .topbar-title { font-size: 13px; }
+            .topbar-subtitle { font-size: 10px; }
+
+            .header-right { gap: 7px; }
+
+            .header-action { padding: 8px 10px; }
+
+            .online-indicator {
+                padding: 7px 10px;
+                font-size: 9px;
+                gap: 7px;
+            }
+
+            .chat-area { padding: 20px 13px; }
+
+            .welcome { padding-top: 25px; }
+
+            .welcome-avatar {
+                width: 72px;
+                height: 72px;
+                border-radius: 23px;
+            }
+
+            .welcome h2 { font-size: 23px; }
+
+            .suggestions { gap: 6px; }
+
+            .suggestion {
+                font-size: 10px;
+                padding: 8px 11px;
+            }
+
+            .message-body { max-width: 84%; }
+
+            .bubble {
+                padding: 12px 15px;
+                font-size: 13px;
+            }
+
+            .composer-section { padding: 12px 12px 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .header-action span { display: none; }
+
+            .header-action {
+                width: 36px;
+                height: 36px;
+                justify-content: center;
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .composer {
+                gap: 6px;
+                padding-left: 11px;
+            }
+
+            .icon-button {
+                width: 35px;
+                height: 35px;
+            }
+
+            .online-indicator {
+                font-size: 8px;
+                padding: 7px 8px;
+            }
+
+            .topbar { padding: 0 10px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div class="school-brand">
+                <div class="brand-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+
+                <div>
+                    <div class="topbar-title">ST. JOHN'S SCHOOL</div>
+                    <div class="topbar-subtitle">AI Virtual Receptionist</div>
+                </div>
+            </div>
+
+            <div class="header-right">
+
+                <button class="header-action" id="newChatButton" title="Clear conversation and start new chat">
+                    <i class="bi bi-plus-lg"></i>
+                    <span>New Chat</span>
+                </button>
+
+                <div class="online-indicator">
+                    <span class="online-dot"></span>
+                    <span id="onlineLabel">ONLINE LIVE</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CHAT AREA -->
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="chat-content">
+
+                <div class="welcome" id="welcome">
+
+                    <div class="welcome-avatar">
+                        <i class="bi bi-robot"></i>
+                    </div>
+
+                    <h2>How can we help you today?</h2>
+
+                    <p>
+                        Welcome to St. John's School.
+                        I'm your AI receptionist. Ask me anything about
+                        admissions, fees, school timings and more.
+                    </p>
+
+                    <div class="suggestions">
+
+                        <button class="suggestion" data-question="What is the admission process?">
+                            <i class="bi bi-mortarboard me-1"></i>
+                            Admission
+                        </button>
+
+                        <button class="suggestion" data-question="Tell me about the school fee structure.">
+                            <i class="bi bi-currency-rupee me-1"></i>
+                            Fee Structure
+                        </button>
+
+                        <button class="suggestion" data-question="What are the school timings?">
+                            <i class="bi bi-clock me-1"></i>
+                            School Timings
+                        </button>
+
+                        <button class="suggestion" data-question="What documents are required for admission?">
+                            <i class="bi bi-file-earmark-text me-1"></i>
+                            Required Documents
+                        </button>
+
+                    </div>
+                </div>
+
+                <div id="conversation"></div>
+
+                <!-- TYPING INDICATOR -->
+
+                <div id="typingIndicator" class="message-row" style="display:none;">
+
+                    <div class="message-avatar ai-avatar">
+                        <i class="bi bi-robot"></i>
+                    </div>
+
+                    <div class="message-body">
+                        <div class="message-name">AI RECEPTIONIST</div>
+
+                        <div class="bubble ai-bubble">
+                            <div class="typing-indicator">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPOSER -->
+
+        <footer class="composer-section">
+
+            <div class="composer-content">
+
+                <div id="voiceStatus" class="voice-status">
+                    <i class="bi bi-stars me-1"></i>
+                    Ready to help. Type or speak your question.
+                </div>
+
+                <div class="composer">
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Message St. John's AI Receptionist..."
+                        autocomplete="off"
+                    >
+
+                    <!-- STOP AI SPEAKING BUTTON -->
+
+                    <button
+                        class="icon-button stop-button"
+                        id="stopButton"
+                        title="Stop AI speaking"
+                        aria-label="Stop AI speaking"
+                        type="button"
+                    >
+                        <i class="bi bi-stop-fill"></i>
+                    </button>
+
+                    <!-- MICROPHONE -->
+
+                    <button
+                        class="icon-button mic-button"
+                        id="micButton"
+                        title="Start voice conversation"
+                        aria-label="Start voice conversation"
+                        type="button"
+                    >
+                        <i class="bi bi-mic-fill"></i>
+                    </button>
+
+                    <!-- SEND -->
+
+                    <button
+                        class="icon-button send-button"
+                        id="sendButton"
+                        title="Send message"
+                        aria-label="Send message"
+                        type="button"
+                    >
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+
+                </div>
+
+                <div class="composer-footer">
+
+                    <label class="speak-toggle">
+                        <input type="checkbox" id="speakReplies" checked>
+                        <span>Voice replies enabled</span>
+                    </label>
+
+                    <span>Powered by AI</span>
+
+                </div>
+
+                <audio id="audioPlayer" hidden></audio>
+
+            </div>
+
+        </footer>
+
+    </main>
+</div>
+
+
+<script type="module">
+
+import {
+    Scribe,
+    RealtimeEvents
+} from "https://cdn.jsdelivr.net/npm/@elevenlabs/client/+esm";
+
+
+// ---------------------------------------
+// ELEMENTS
+// ---------------------------------------
+
+const chatInput = document.getElementById("chatInput");
+const sendButton = document.getElementById("sendButton");
+const micButton = document.getElementById("micButton");
+const stopButton = document.getElementById("stopButton");
+const newChatButton = document.getElementById("newChatButton");
+
+const conversation = document.getElementById("conversation");
+const welcome = document.getElementById("welcome");
+
+const chatArea = document.getElementById("chatArea");
+const typingIndicator = document.getElementById("typingIndicator");
+
+const voiceStatus = document.getElementById("voiceStatus");
+const speakReplies = document.getElementById("speakReplies");
+
+const audioPlayer = document.getElementById("audioPlayer");
+const onlineLabel = document.getElementById("onlineLabel");
+
+
+// ---------------------------------------
+// STATE
+// ---------------------------------------
+
+let connection = null;
+let active = false;
+
+let requestNumber = 0;
+let currentAudioUrl = null;
+
+let interruptionDetected = false;
+
+let lastCommittedQuestion = "";
+let lastCommittedAt = 0;
+
+let sessionId = "live_parent_" + crypto.randomUUID();
+
+
+// ---------------------------------------
+// UI HELPERS
+// ---------------------------------------
+
+function updateVoiceStatus(message, type = "") {
+    voiceStatus.className = "voice-status " + type;
+    voiceStatus.textContent = message;
+}
+
+
+function scrollToBottom() {
+    requestAnimationFrame(() => {
+        chatArea.scrollTop = chatArea.scrollHeight;
+    });
+}
+
+
+function showTyping(show) {
+    typingIndicator.style.display = show ? "flex" : "none";
+
+    if (show) scrollToBottom();
+}
+
+
+function formatTime() {
+    return new Intl.DateTimeFormat("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit"
+    }).format(new Date());
+}
+
+
+// ---------------------------------------
+// CHAT MESSAGE
+// ---------------------------------------
+
+function addMessage(role, message) {
+
+    welcome.style.display = "none";
+
+    const isUser = role === "You";
+
+    const row = document.createElement("div");
+    row.className = "message-row " + (isUser ? "user" : "assistant");
+
+    const avatar = document.createElement("div");
+
+    avatar.className = "message-avatar " +
+        (isUser ? "user-avatar" : "ai-avatar");
+
+    avatar.innerHTML = isUser
+        ? '<i class="bi bi-person-fill"></i>'
+        : '<i class="bi bi-robot"></i>';
+
+    const body = document.createElement("div");
+    body.className = "message-body";
+
+    const name = document.createElement("div");
+    name.className = "message-name";
+    name.textContent = isUser ? "YOU" : "AI RECEPTIONIST";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble " + (isUser ? "user-bubble" : "ai-bubble");
+    bubble.textContent = message;
+
+    const time = document.createElement("div");
+    time.className = "message-time";
+    time.textContent = formatTime();
+
+    body.appendChild(name);
+    body.appendChild(bubble);
+    body.appendChild(time);
+
+    // COPY AI RESPONSE
+
+    if (!isUser) {
+
+        const actions = document.createElement("div");
+        actions.className = "message-actions";
+
+        const copyButton = document.createElement("button");
+        copyButton.className = "copy-response";
+
+        copyButton.innerHTML = '<i class="bi bi-copy"></i> Copy';
+
+        copyButton.addEventListener("click", async () => {
+
+            try {
+
+                await navigator.clipboard.writeText(message);
+
+                copyButton.innerHTML = '<i class="bi bi-check2"></i> Copied!';
+
+                setTimeout(() => {
+                    copyButton.innerHTML = '<i class="bi bi-copy"></i> Copy';
+                }, 1500);
+
+            } catch (error) {
+
+                console.error("Copy failed:", error);
+                copyButton.textContent = "Copy failed";
+
+            }
+
+        });
+
+        actions.appendChild(copyButton);
+        body.appendChild(actions);
+
+    }
+
+    row.appendChild(avatar);
+    row.appendChild(body);
+
+    conversation.appendChild(row);
+
+    scrollToBottom();
+
+    return row;
+}
+
+
+// ---------------------------------------
+// STOP AI SPEAKING
+// ---------------------------------------
+
+function stopAISpeaking() {
+
+    audioPlayer.pause();
+    audioPlayer.currentTime = 0;
+
+    audioPlayer.removeAttribute("src");
+    audioPlayer.load();
+
+    audioPlayer.onended = null;
+    audioPlayer.onerror = null;
+
+    if (currentAudioUrl) {
+        URL.revokeObjectURL(currentAudioUrl);
+        currentAudioUrl = null;
+    }
+
+    stopButton.style.display = "none";
+}
+
+
+// ---------------------------------------
+// MANUAL STOP BUTTON
+// ---------------------------------------
+
+stopButton.addEventListener("click", () => {
+
+    // Invalidate any pending voice response.
+    requestNumber++;
+
+    stopAISpeaking();
+
+    updateVoiceStatus(
+        active
+            ? "AI speech stopped. You can speak now."
+            : "AI speech stopped. You can continue chatting.",
+        active ? "listening" : ""
+    );
+
+});
+
+
+// ---------------------------------------
+// AI VOICE RESPONSE
+// ---------------------------------------
+
+async function speakAnswer(text, currentRequest) {
+
+    if (currentRequest !== requestNumber) return;
+
+    if (!speakReplies.checked) return;
+
+    updateVoiceStatus("Generating AI voice...", "speaking");
+
+    try {
+
+        const response = await fetch(
+            "/speak?text=" + encodeURIComponent(text)
+        );
+
+        if (!response.ok) {
+            throw new Error("Voice generation failed");
+        }
+
+        const audioBlob = await response.blob();
+
+        if (currentRequest !== requestNumber) return;
+
+        currentAudioUrl = URL.createObjectURL(audioBlob);
+
+        audioPlayer.src = currentAudioUrl;
+
+        await audioPlayer.play();
+
+        if (currentRequest !== requestNumber) {
+            stopAISpeaking();
+            return;
+        }
+
+        stopButton.style.display = "grid";
+
+        updateVoiceStatus(
+            "AI is speaking. You can interrupt anytime.",
+            "speaking"
+        );
+
+        audioPlayer.onended = () => {
+
+            if (currentAudioUrl) {
+                URL.revokeObjectURL(currentAudioUrl);
+                currentAudioUrl = null;
+            }
+
+            stopButton.style.display = "none";
+
+            if (currentRequest === requestNumber) {
+
+                updateVoiceStatus(
+                    active
+                        ? "Voice connected. You can speak anytime."
+                        : "Ready to help. Type or speak your question.",
+                    active ? "listening" : ""
+                );
+
+            }
+
+        };
+
+        audioPlayer.onerror = () => {
+
+            stopAISpeaking();
+
+            if (currentRequest === requestNumber) {
+                updateVoiceStatus("Audio playback failed.");
+            }
+
+        };
+
+    } catch (error) {
+
+        console.error("TTS error:", error);
+
+        if (currentRequest === requestNumber) {
+
+            stopAISpeaking();
+
+            updateVoiceStatus(
+                "Voice playback unavailable. You can continue chatting."
+            );
+
+        }
+
+    }
+
+}
+
+
+// ---------------------------------------
+// MAIN CHAT API
+// ---------------------------------------
+
+async function askAI(question) {
+
+    question = question.trim();
+
+    if (!question) return;
+
+    const currentRequest = ++requestNumber;
+
+    stopAISpeaking();
+
+    showTyping(true);
+
+    sendButton.disabled = true;
+
+    try {
+
+        const response = await fetch(
+            "http://127.0.0.1:8000/chat",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    question: question,
+                    session_id: sessionId
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Chat API request failed");
+        }
+
+        const data = await response.json();
+
+        // Ignore old responses after stop/new chat/interruption.
+        if (currentRequest !== requestNumber) return;
+
+        showTyping(false);
+
+        addMessage("AI Receptionist", data.answer);
+
+        await speakAnswer(data.answer, currentRequest);
+
+    } catch (error) {
+
+        console.error("Chat error:", error);
+
+        if (currentRequest === requestNumber) {
+
+            showTyping(false);
+
+            addMessage(
+                "AI Receptionist",
+                "Sorry, something went wrong. Please try again."
+            );
+
+            updateVoiceStatus("Connection problem. Please try again.");
+
+        }
+
+    } finally {
+
+        if (currentRequest === requestNumber) {
+
+            showTyping(false);
+
+            sendButton.disabled = false;
+
+            chatInput.focus();
+
+        }
+
+    }
+
+}
+
+
+// ---------------------------------------
+// SEND TEXT MESSAGE
+// ---------------------------------------
+
+async function sendMessage() {
+
+    const question = chatInput.value.trim();
+
+    if (!question) return;
+
+    chatInput.value = "";
+
+    addMessage("You", question);
+
+    await askAI(question);
+
+}
+
+
+sendButton.addEventListener("click", sendMessage);
+
+
+chatInput.addEventListener("keydown", (event) => {
+
+    if (event.key === "Enter") {
+
+        event.preventDefault();
+
+        sendMessage();
+
+    }
+
+});
+
+
+// ---------------------------------------
+// SUGGESTED QUESTIONS
+// ---------------------------------------
+
+document.querySelectorAll(".suggestion").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        chatInput.value = button.dataset.question;
+
+        sendMessage();
+
+    });
+
+});
+
+
+// ---------------------------------------
+// START VOICE
+// ---------------------------------------
+
+async function startVoice() {
+
+    if (active) return;
+
+    try {
+
+        micButton.disabled = true;
+
+        updateVoiceStatus("Connecting to microphone...");
+
+        const tokenResponse = await fetch("/voice-token");
+
+        if (!tokenResponse.ok) {
+            throw new Error("Could not obtain ElevenLabs token");
+        }
+
+        const tokenData = await tokenResponse.json();
+
+        const newConnection = Scribe.connect({
+
+            token: tokenData.token,
+
+            modelId: "scribe_v2_realtime",
+
+            commitStrategy: "vad",
+
+            vadSilenceThresholdSecs: 0.7,
+
+            microphone: {
+                echoCancellation: true,
+                noiseSuppression: true,
+                autoGainControl: true
+            }
+
+        });
+
+        connection = newConnection;
+
+
+        // SESSION STARTED
+
+        connection.on(
+            RealtimeEvents.SESSION_STARTED,
+            () => {
+
+                if (connection !== newConnection) return;
+
+                active = true;
+
+                micButton.disabled = false;
+
+                micButton.classList.add("active");
+
+                micButton.innerHTML =
+                    '<i class="bi bi-mic-mute-fill"></i>';
+
+                micButton.title = "Stop voice conversation";
+
+                onlineLabel.textContent = "VOICE CONNECTED";
+
+                updateVoiceStatus(
+                    "Microphone connected. Speak naturally.",
+                    "listening"
+                );
+
+            }
+        );
+
+
+        // PARTIAL TRANSCRIPT - INTERRUPT AI
+
+        connection.on(
+            RealtimeEvents.PARTIAL_TRANSCRIPT,
+            (data) => {
+
+                if (connection !== newConnection || !active) return;
+
+                const text = (data.text || "").trim();
+
+                if (!text) return;
+
+                if (!audioPlayer.paused) {
+
+                    console.log("User interrupted AI.");
+
+                    interruptionDetected = true;
+
+                    requestNumber++;
+
+                    stopAISpeaking();
+
+                    updateVoiceStatus(
+                        "You interrupted the AI. Listening to your question...",
+                        "listening"
+                    );
+
+                }
+
+            }
+        );
+
+
+        // COMMITTED TRANSCRIPT
+
+        connection.on(
+            RealtimeEvents.COMMITTED_TRANSCRIPT,
+            async (data) => {
+
+                if (connection !== newConnection || !active) return;
+
+                const question = (data.text || "").trim();
+
+                if (!question) {
+                    interruptionDetected = false;
+                    return;
+                }
+
+                interruptionDetected = false;
+
+                const now = Date.now();
+
+                // Prevent duplicate transcripts.
+
+                if (
+                    question === lastCommittedQuestion &&
+                    now - lastCommittedAt < 1500
+                ) {
+                    return;
+                }
+
+                lastCommittedQuestion = question;
+                lastCommittedAt = now;
+
+                addMessage("You", question);
+
+                await askAI(question);
+
+                if (connection === newConnection && active && audioPlayer.paused) {
+
+                    updateVoiceStatus(
+                        "Voice connected. Speak whenever you are ready.",
+                        "listening"
+                    );
+
+                }
+
+            }
+        );
+
+
+        // ERROR
+
+        connection.on(
+            RealtimeEvents.ERROR,
+            (error) => {
+
+                if (connection !== newConnection) return;
+
+                console.error("Scribe error:", error);
+
+                active = false;
+
+                stopAISpeaking();
+
+                micButton.classList.remove("active");
+
+                micButton.innerHTML = '<i class="bi bi-mic-fill"></i>';
+
+                micButton.disabled = false;
+
+                micButton.title = "Start voice conversation";
+
+                onlineLabel.textContent = "ONLINE LIVE";
+
+                updateVoiceStatus(
+                    "Voice connection error. Text chat is still available."
+                );
+
+                connection = null;
+
+            }
+        );
+
+
+        // CLOSE
+
+        connection.on(
+            RealtimeEvents.CLOSE,
+            () => {
+
+                if (connection !== newConnection) return;
+
+                active = false;
+
+                interruptionDetected = false;
+
+                stopAISpeaking();
+
+                micButton.classList.remove("active");
+
+                micButton.innerHTML = '<i class="bi bi-mic-fill"></i>';
+
+                micButton.disabled = false;
+
+                micButton.title = "Start voice conversation";
+
+                onlineLabel.textContent = "ONLINE LIVE";
+
+                updateVoiceStatus(
+                    "Voice disconnected. Text chat is still available."
+                );
+
+                connection = null;
+
+            }
+        );
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        active = false;
+
+        micButton.disabled = false;
+
+        micButton.classList.remove("active");
+
+        micButton.innerHTML = '<i class="bi bi-mic-fill"></i>';
+
+        onlineLabel.textContent = "ONLINE LIVE";
+
+        updateVoiceStatus(
+            "Microphone could not start. Check browser permissions."
+        );
+
+    }
+
+}
+
+
+// ---------------------------------------
+// STOP VOICE
+// ---------------------------------------
+
+function stopVoice() {
+
+    active = false;
+
+    interruptionDetected = false;
+
+    requestNumber++;
+
+    stopAISpeaking();
+
+    if (connection) {
+
+        const oldConnection = connection;
+
+        connection = null;
+
+        oldConnection.close();
+
+    }
+
+    micButton.classList.remove("active");
+
+    micButton.innerHTML = '<i class="bi bi-mic-fill"></i>';
+
+    micButton.disabled = false;
+
+    micButton.title = "Start voice conversation";
+
+    onlineLabel.textContent = "ONLINE LIVE";
+
+    updateVoiceStatus(
+        "Voice stopped. You can continue using text chat."
+    );
+
+}
+
+
+// ---------------------------------------
+// MIC BUTTON
+// ---------------------------------------
+
+micButton.addEventListener("click", () => {
+
+    if (active) {
+        stopVoice();
+    } else {
+        startVoice();
+    }
+
+});
+
+
+// ---------------------------------------
+// VOICE REPLY ON/OFF
+// ---------------------------------------
+
+speakReplies.addEventListener("change", () => {
+
+    if (!speakReplies.checked) {
+
+        requestNumber++;
+
+        stopAISpeaking();
+
+        updateVoiceStatus(
+            "Voice replies disabled. AI will reply in text."
+        );
+
+    } else {
+
+        updateVoiceStatus("Voice replies enabled.");
+
+    }
+
+});
+
+
+// ---------------------------------------
+// NEW CHAT - CLEAR CONVERSATION
+// ---------------------------------------
+
+newChatButton.addEventListener("click", () => {
+
+    // Invalidate all pending AI responses.
+
+    requestNumber++;
+
+    // Stop current AI speech.
+
+    stopAISpeaking();
+
+    // Stop microphone connection.
+
+    if (active || connection) {
+        stopVoice();
+    }
+
+    // Clear every displayed message.
+
+    conversation.innerHTML = "";
+
+    // Show welcome screen.
+
+    welcome.style.display = "block";
+
+    // Hide typing animation.
+
+    showTyping(false);
+
+    // Clear text input.
+
+    chatInput.value = "";
+
+    // Reset transcript tracking.
+
+    interruptionDetected = false;
+
+    lastCommittedQuestion = "";
+    lastCommittedAt = 0;
+
+    // Generate fresh backend session.
+
+    sessionId = "live_parent_" + crypto.randomUUID();
+
+    // Reset status.
+
+    onlineLabel.textContent = "ONLINE LIVE";
+
+    updateVoiceStatus(
+        "New conversation started. How can I help you?"
+    );
+
+    // Reset scroll.
+
+    chatArea.scrollTop = 0;
+
+    // Enable buttons.
+
+    sendButton.disabled = false;
+    micButton.disabled = false;
+
+    chatInput.focus();
+
+});
+
+</script>
+
+</body>
+</html>
